@@ -8,7 +8,8 @@
   Installation an Prüfrahmen mit bekannten Maßen; `werkzeug/lauf.py <kopie.sc>` lässt es auf einer Kopie laufen;
   `werkzeug/installieren.py` installiert (App danach neu starten);
   `werkzeug/titelbild.py` erzeugt `docs/cover.png` aus einem erfundenen Tischgestell,
-  `werkzeug/dialogbild.py` am selben Gestell `docs/dialog.png` und `docs/dialog.de.png` (nach Änderungen am Dialog neu aufnehmen).
+  `werkzeug/dialogbild.py` am selben Gestell `docs/dialog.png` und `docs/dialog.de.png` (nach Änderungen am Dialog neu aufnehmen),
+  `werkzeug/workshopbild.py` das Cover `docs/workshop-cover.png` für die Karte im Workshop.
 - `werkzeug/fensterprobe.py <kopie.sc>` startet das Paket in einem eigenen SolidCraft-Fenster aus dem Modell heraus.
   **Nach jeder Änderung fahren:** `probe.py` läuft ohne Fenster und merkt Sperren der App nicht.
 - Die Linien sind ein Zeichnungssymbol „Stückliste Schweißteil“, die Texte acht Notizen plus Fußnote, jede Positionsnummer eine Notiz mit Anker an einer Rohrkante. Ihre IDs liegen in der Konstruktion (`storage@0.1`), gelöscht wird nur Eigenes.
@@ -56,9 +57,16 @@
   Schriftgröße, Fußnote und Schriftfeld-Meldung gibt es keine eigene Rückmeldung.
 - Noch nicht geprüft: mehrere Blätter an einer echten Zeichnung; Verschieben der Nummern mit der Maus (laut Quelltext von SolidCraft möglich).
 
-## Veröffentlichen (Stand 26.12.2026: auf GitHub, noch nicht im SolidCraft Workshop)
+## Veröffentlichen (Stand 26.12.2026: 0.1.0 auf GitHub und im SolidCraft Workshop)
+
+- Eintrag: https://workshop.solidcraft.io/plugin/rsalli71/schweissliste (Stufe „Unverified“).
+- Offen: Alle Messungen stammen von SolidCraft 0.71.0; mit 0.73.0 ist das Plugin nicht getestet.
 
 - Lizenz MIT (entschieden 26.12.2026). `paket_bauen.py` legt `LICENSE` und `THIRD-PARTY-LICENSES.txt` ins Paket.
-- Workshop: angemeldet mit GitHub auf https://workshop.solidcraft.io/publish eintragen (nur der Inhaber des Repos).
+- Laut Workshop-Doku übernimmt er neue Releases von selbst (etwa alle 30 Minuten; noch nicht erprobt). Beschreibung und Bilder derselben
+  Version holt „Refresh from GitHub“ auf der Plugin-Seite vom Branch `main`; Berechtigungen, Lizenz und Paket brauchen eine neue Version.
+- Das Cover ist über „Upload Cover“ hochgeladen und bleibt bei neuen Versionen; es steht deshalb nicht in `solidcraft-workshop.json`.
+- Bilder der README zeigt der Workshop nur, wenn sie in `solidcraft-workshop.json` als `image` stehen; Links dort voll ausschreiben.
+- `settings` in den Berechtigungen heißt „Programmeinstellungen lesen und ändern“ und wird für `user-storage` nicht gebraucht.
 - Release mit Tag `v<Version>` und dem Paket als `schweissliste-<Version>.zip`; Version in `Cargo.toml` und
-  `solidcraft-workshop.json` gleich halten. Die `id` lässt sich nach dem ersten Eintrag nicht mehr ändern.
+  `solidcraft-workshop.json` gleich halten. Die `id` lässt sich nicht mehr ändern.
