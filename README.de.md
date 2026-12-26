@@ -1,7 +1,7 @@
 # Stückliste Schweißteil (SolidCraft-Plugin)
 
 Misst alle Rohre und Profile einer Konstruktion und setzt eine Sägeliste als Tabelle auf ein
-Zeichnungsblatt. Knopf „Stückliste / Cut List“ im Reiter Schweißen (Weldments). Ab SolidCraft 0.71.0.
+Zeichnungsblatt. Knopf „Stückliste / Cut List“ im Reiter Schweißteile (Weldments). Ab SolidCraft 0.71.0.
 
 [English](README.md)
 
@@ -16,9 +16,12 @@ der Karte des Plugins an.
 ## Bedienung
 
 1. Zeichnung mit mindestens einem Blatt anlegen.
-2. Konstruktion öffnen, Reiter Schweißen › Stückliste / Cut List.
+2. Konstruktion öffnen, Reiter Schweißteile › Stückliste / Cut List.
 3. **Sprache / Language** wählen: Deutsch oder English. Sie gilt für Dialog, Tabelle und Meldungen und wird gemerkt.
-4. **Zeichnung** leer lassen, wenn es nur eine gibt (sonst Namen eintragen), **Blatt Nr.** und **Platz** wählen.
+4. **Zeichnung** leer lassen, wenn es nur eine gibt (sonst Namen eintragen), **Blatt Nr.** und **Platz auf dem Blatt** wählen.
+5. **Ausführen** drücken.
+
+![Dialog mit dem Knopf im Reiter Schweißteile](docs/dialog.de.png)
 
 Nach einer Änderung am Modell den Knopf noch einmal drücken: Die alte Tabelle wird ersetzt.
 Von selbst zieht sie nicht nach. Je Zeichnung gibt es eine Tabelle.

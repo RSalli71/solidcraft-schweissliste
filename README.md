@@ -19,6 +19,9 @@ Download `schweissliste-<version>.zip` from [Releases](https://github.com/RSalli
 2. Open the design and choose **Weldments › Stückliste / Cut List**.
 3. Pick **Sprache / Language**: English or Deutsch. The plugin remembers it.
 4. Leave **Drawing name** empty if there is only one (otherwise enter its name), then choose **Sheet no.** and **Place on the sheet**.
+5. Choose **Run**.
+
+![Dialog with the button on the Weldments tab](docs/dialog.png)
 
 After changing the model, run it again: the old table is replaced. It does not update by itself. Each drawing has one table.
 Text height (1.8 / 2.5 / 3.5 / 5 mm) and the footnote are options and are remembered in the design.

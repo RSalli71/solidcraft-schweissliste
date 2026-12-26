@@ -24,7 +24,7 @@ PAKET = Path(os.environ.get("SCHWEISSLISTE_PAKET") or Path(__file__).resolve().p
 
 
 class Fenster:
-    def __init__(self, vorlage, ordner, ansicht="model"):
+    def __init__(self, vorlage, ordner, ansicht="model", erlaubt=()):
         ordner = Path(os.path.realpath(ordner))  # Kurzpfade (NAME~1) lehnt die Ordnerprüfung von SolidCraft ab
         for d in ("settings", "local", "roaming", "control"):
             (ordner / d).mkdir()
@@ -33,9 +33,10 @@ class Fenster:
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
+        self.port, self.token = port, secrets.token_hex(32)
         env = dict(os.environ, SOLIDCRAFT_SETTINGS_DIR=str(ordner / "settings"), LOCALAPPDATA=str(ordner / "local"),
                    APPDATA=str(ordner / "roaming"), SOLIDCRAFT_CONTROL_DIR=str(ordner / "control"),
-                   SOLIDCRAFT_CONTROL_TOKEN=secrets.token_hex(32))
+                   SOLIDCRAFT_CONTROL_TOKEN=self.token)
         self.m, self.n, self.q = None, 0, queue.Queue()
         self.p = subprocess.Popen([str(PROG / "solidcraft.exe"), "--new-instance", "--control", str(port), "--view", ansicht, str(datei)],
                                   env=env, cwd=str(ordner))
@@ -50,7 +51,7 @@ class Fenster:
                     raise SystemExit("FEHLER: Das Fenster nimmt keine Verbindung an.")
                 time.sleep(0.3)
         self.m = subprocess.Popen([str(PROG / "solidcraft-cli.exe"), "mcp", "--connect", f"127.0.0.1:{port}", "--allow-path", str(PAKET),
-                                   "--allow-path", str(ordner)], env=env, cwd=str(ordner), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   "--allow-path", str(ordner), *(x for e in erlaubt for x in ("--allow-path", str(e)))], env=env, cwd=str(ordner), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
         threading.Thread(target=lambda: [self.q.put(z) for z in self.m.stdout], daemon=True).start()
         self.ruf("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "probe", "version": "1"}})

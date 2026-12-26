@@ -7,7 +7,8 @@
 - `werkzeug/paket_bauen.py` baut `paket/schweissliste.zip`; `werkzeug/probe.py` misst das Paket ohne
   Installation an Prüfrahmen mit bekannten Maßen; `werkzeug/lauf.py <kopie.sc>` lässt es auf einer Kopie laufen;
   `werkzeug/installieren.py` installiert (App danach neu starten);
-  `werkzeug/titelbild.py` erzeugt `docs/cover.png` aus einem erfundenen Tischgestell.
+  `werkzeug/titelbild.py` erzeugt `docs/cover.png` aus einem erfundenen Tischgestell,
+  `werkzeug/dialogbild.py` am selben Gestell `docs/dialog.png` und `docs/dialog.de.png` (nach Änderungen am Dialog neu aufnehmen).
 - `werkzeug/fensterprobe.py <kopie.sc>` startet das Paket in einem eigenen SolidCraft-Fenster aus dem Modell heraus.
   **Nach jeder Änderung fahren:** `probe.py` läuft ohne Fenster und merkt Sperren der App nicht.
 - Die Linien sind ein Zeichnungssymbol „Stückliste Schweißteil“, die Texte acht Notizen plus Fußnote, jede Positionsnummer eine Notiz mit Anker an einer Rohrkante. Ihre IDs liegen in der Konstruktion (`storage@0.1`), gelöscht wird nur Eigenes.
