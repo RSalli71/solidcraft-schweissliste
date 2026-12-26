@@ -27,8 +27,7 @@
     "commands:inspect",
     "commands:model",
     "commands:storage",
-    "commands:timeline",
-    "settings"
+    "commands:timeline"
   ],
   "files": [
     {
