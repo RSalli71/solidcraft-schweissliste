@@ -1,0 +1,24 @@
+[package]
+name = "schweissliste"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "manifest"
+path = "src/bin/manifest.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }  # Feldreihenfolge im Dialog
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen = "0.57"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

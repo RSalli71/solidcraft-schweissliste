@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "schweissliste",
+  "name": "Weldment Cut List / Stückliste Schweißteil",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "MIT",
+  "min_app_version": "0.71.0",
+  "summary": "Cut list for welded frames on the drawing sheet: cut length, cut angles, quantity, weight and matching item numbers. English and German.",
+  "description": "README.md",
+  "category": "productivity",
+  "tags": [
+    "weldment",
+    "cut-list",
+    "frame",
+    "steel",
+    "bom",
+    "drawing",
+    "balloons",
+    "metalwork",
+    "saegeliste",
+    "stueckliste"
+  ],
+  "permissions": [
+    "commands:drawing",
+    "commands:frame",
+    "commands:inspect",
+    "commands:model",
+    "commands:storage",
+    "commands:timeline",
+    "settings"
+  ],
+  "files": [
+    {
+      "asset": "schweissliste-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/cover.png",
+      "role": "image"
+    }
+  ]
+}
