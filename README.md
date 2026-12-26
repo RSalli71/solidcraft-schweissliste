@@ -4,7 +4,7 @@ Measures every tube and profile in a design and puts a saw list on the drawing s
 material and weight, with matching item numbers on the members. Dialog, table and messages in English or German.
 Needs SolidCraft 0.71.0 or later.
 
-[Deutsch](README.de.md)
+[Deutsch](https://github.com/RSalli71/solidcraft-schweissliste/blob/main/README.de.md)
 
 ![Drawing sheet with cut list and item numbers](docs/cover.png)
 

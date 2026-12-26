@@ -37,6 +37,14 @@
     {
       "path": "docs/cover.png",
       "role": "image"
+    },
+    {
+      "path": "docs/dialog.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/dialog.de.png",
+      "role": "image"
     }
   ]
 }
